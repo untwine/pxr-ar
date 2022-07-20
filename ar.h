@@ -1,5 +1,5 @@
 //
-// Copyright 2017 Pixar
+// Copyright 2020 Pixar
 //
 // Licensed under the Apache License, Version 2.0 (the "Apache License")
 // with the following modification; you may not use this file except in
@@ -21,26 +21,9 @@
 // KIND, either express or implied. See the Apache License for the specific
 // language governing permissions and limitations under the Apache License.
 //
+#ifndef PXR_USD_AR_AR_H
+#define PXR_USD_AR_AR_H
 
-#include <boost/python/class.hpp>
+#define AR_VERSION 2
 
-#include "pxr/pxr.h"
-#include "pxr/usd/ar/defaultResolver.h"
-
-using namespace boost::python;
-
-PXR_NAMESPACE_USING_DIRECTIVE
-
-void
-wrapDefaultResolver()
-{
-    using This = ArDefaultResolver;
-
-    class_<This, bases<ArResolver>, boost::noncopyable>
-        ("DefaultResolver", no_init)
-
-        .def("SetDefaultSearchPath", &This::SetDefaultSearchPath,
-             args("searchPath"))
-        .staticmethod("SetDefaultSearchPath")
-        ;
-}
+#endif

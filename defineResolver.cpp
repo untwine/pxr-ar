@@ -1,5 +1,5 @@
 //
-// Copyright 2020 Pixar
+// Copyright 2022 Pixar
 //
 // Licensed under the Apache License, Version 2.0 (the "Apache License")
 // with the following modification; you may not use this file except in
@@ -21,21 +21,11 @@
 // KIND, either express or implied. See the Apache License for the specific
 // language governing permissions and limitations under the Apache License.
 //
-
 #include "pxr/pxr.h"
-#include "pxr/usd/ar/resolverContext.h"
-#include "pxr/base/arch/demangle.h"
-#include "pxr/base/tf/stringUtils.h"
+#include "pxr/usd/ar/defineResolver.h"
 
 PXR_NAMESPACE_OPEN_SCOPE
 
-ArResolverContext::_Untyped::~_Untyped() { }
-
-std::string
-Ar_GetDebugString(const std::type_info& info, void const* context) 
-{
-    return TfStringPrintf("<'%s' @ %p>", 
-                          ArchGetDemangled(info).c_str(), context);
-}
+Ar_ResolverFactoryBase::~Ar_ResolverFactoryBase() = default;
 
 PXR_NAMESPACE_CLOSE_SCOPE
